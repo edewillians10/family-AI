@@ -1,0 +1,7 @@
+- name: Apply sysctl hardening
+  ansible.builtin.sysctl:
+    name: "{{ item.key }}"
+    value: "{{ item.value }}"
+    state: present
+    reload: true
+  loop: "{{ system_hardening_sysctl | dict2items }}"

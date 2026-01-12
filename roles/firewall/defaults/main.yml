@@ -1,0 +1,9 @@
+family_ai_lan_cidr: 192.168.0.0/16
+family_ai_admin_ssh_port: 22
+family_ai_dns_servers:
+  - 1.1.1.1
+  - 8.8.8.8
+family_ai_allow_outbound_internet: true
+family_ai_outbound_http_ports:
+  - 80
+  - 443

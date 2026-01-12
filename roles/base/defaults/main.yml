@@ -1,0 +1,11 @@
+base_packages:
+  - ca-certificates
+  - curl
+  - gnupg
+  - lsb-release
+  - ufw
+  - python3-pip
+  - python3-venv
+  - unzip
+  - tar
+  - lsof

@@ -1,0 +1,54 @@
+- name: Ensure Ollama data directory exists
+  ansible.builtin.file:
+    path: "{{ ollama_data_path }}"
+    state: directory
+    mode: "0750"
+
+- name: Ensure family-ai network exists
+  community.docker.docker_network:
+    name: "{{ family_ai_network_name }}"
+    state: present
+
+- name: Run Ollama container
+  community.docker.docker_container:
+    name: "{{ ollama_container_name }}"
+    image: "{{ ollama_image }}"
+    state: started
+    restart_policy: always
+    ports:
+      - "{{ ollama_host }}:{{ ollama_port }}:11434"
+    volumes:
+      - "{{ ollama_data_path }}:/root/.ollama"
+    networks:
+      - name: "{{ family_ai_network_name }}"
+
+- name: Wait for Ollama to respond
+  ansible.builtin.command: "docker exec {{ ollama_container_name }} ollama list"
+  register: ollama_ready
+  changed_when: false
+  retries: 20
+  delay: 5
+  until: ollama_ready.rc == 0
+
+- name: Ensure Ollama has outbound access for model pulls
+  ansible.builtin.ufw:
+    rule: allow
+    direction: out
+    port: "443"
+    proto: tcp
+  when: family_ai_allow_outbound_internet
+
+- name: List installed Ollama models
+  ansible.builtin.command: "docker exec {{ ollama_container_name }} ollama list"
+  register: ollama_list
+  changed_when: false
+  failed_when: ollama_list.rc != 0
+
+- name: Parse installed Ollama models
+  ansible.builtin.set_fact:
+    installed_ollama_models: "{{ (ollama_list.stdout_lines | default([]))[1:] | map('regex_replace', '\\s+.*', '') | list }}"
+
+- name: Pull required Ollama models
+  ansible.builtin.command: "docker exec {{ ollama_container_name }} ollama pull {{ item }}"
+  loop: "{{ ollama_models }}"
+  when: item not in installed_ollama_models

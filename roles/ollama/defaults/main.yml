@@ -1,0 +1,7 @@
+ollama_image: ollama/ollama:latest
+ollama_data_path: "{{ family_ai_runtime_root }}/data/ollama"
+ollama_container_name: family-ai-ollama
+ollama_host: 127.0.0.1
+ollama_port: 11434
+ollama_models: []
+family_ai_network_name: family-ai

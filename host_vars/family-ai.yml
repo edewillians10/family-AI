@@ -1,0 +1,2 @@
+open_webui_bind_ip: 192.168.22.155
+family_ai_lan_cidr: 192.168.22.0/24

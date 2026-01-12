@@ -1,0 +1,11 @@
+- name: Ensure Open WebUI data directory exists
+  ansible.builtin.file:
+    path: "{{ open_webui_data_path }}"
+    state: directory
+    mode: "0750"
+
+- name: Render Open WebUI environment file
+  ansible.builtin.template:
+    src: open_webui.env.j2
+    dest: "{{ open_webui_env_path }}"
+    mode: "0640"

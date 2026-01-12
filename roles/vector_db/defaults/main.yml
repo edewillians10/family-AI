@@ -1,0 +1,5 @@
+vector_db_image: qdrant/qdrant:latest
+vector_db_port: 6333
+vector_db_grpc_port: 6334
+vector_db_config_path: "{{ family_ai_runtime_root }}/configs/qdrant.yaml"
+vector_db_storage_path: "{{ family_ai_runtime_root }}/data/vector_db"

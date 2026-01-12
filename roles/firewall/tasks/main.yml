@@ -1,0 +1,76 @@
+- name: Reset UFW to a clean state
+  ansible.builtin.ufw:
+    state: reset
+
+- name: Configure UFW defaults
+  ansible.builtin.ufw:
+    direction: incoming
+    policy: deny
+
+- name: Configure UFW default outbound policy
+  ansible.builtin.ufw:
+    direction: outgoing
+    policy: deny
+
+- name: Allow loopback traffic
+  ansible.builtin.ufw:
+    rule: allow
+    direction: in
+    interface: lo
+
+- name: Allow loopback outbound traffic
+  ansible.builtin.ufw:
+    rule: allow
+    direction: out
+    interface: lo
+
+- name: Allow LAN outbound traffic
+  ansible.builtin.ufw:
+    rule: allow
+    direction: out
+    to_ip: "{{ family_ai_lan_cidr }}"
+
+- name: Allow outbound DNS to resolvers
+  ansible.builtin.ufw:
+    rule: allow
+    direction: out
+    to_ip: "{{ item }}"
+    port: "53"
+    proto: udp
+  loop: "{{ family_ai_dns_servers }}"
+
+- name: Allow outbound DNS over TCP to resolvers
+  ansible.builtin.ufw:
+    rule: allow
+    direction: out
+    to_ip: "{{ item }}"
+    port: "53"
+    proto: tcp
+  loop: "{{ family_ai_dns_servers }}"
+
+- name: Allow outbound HTTP/S during setup
+  ansible.builtin.ufw:
+    rule: allow
+    direction: out
+    port: "{{ item }}"
+    proto: tcp
+  loop: "{{ family_ai_outbound_http_ports }}"
+  when: family_ai_allow_outbound_internet
+
+- name: Allow SSH from LAN
+  ansible.builtin.ufw:
+    rule: allow
+    port: "{{ family_ai_admin_ssh_port }}"
+    proto: tcp
+    src: "{{ family_ai_lan_cidr }}"
+
+- name: Allow Open WebUI from LAN
+  ansible.builtin.ufw:
+    rule: allow
+    port: "{{ open_webui_port }}"
+    proto: tcp
+    src: "{{ family_ai_lan_cidr }}"
+
+- name: Enable UFW
+  ansible.builtin.ufw:
+    state: enabled

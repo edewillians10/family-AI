@@ -1,0 +1,57 @@
+version: "3.9"
+
+services:
+  qdrant:
+    image: {{ vector_db_image }}
+    container_name: family-ai-qdrant
+    restart: unless-stopped
+    volumes:
+      - "{{ family_ai_runtime_root }}/data/vector_db:/qdrant/storage"
+      - "{{ vector_db_config_path }}:/qdrant/config/production.yaml:ro"
+    ports:
+      - "127.0.0.1:{{ vector_db_port }}:6333"
+      - "127.0.0.1:{{ vector_db_grpc_port }}:6334"
+    networks:
+      - {{ family_ai_network_name }}
+
+  rag-backend:
+    build:
+      context: "{{ family_ai_runtime_root }}/services/rag_backend"
+      dockerfile: Dockerfile
+    image: {{ rag_backend_image }}
+    container_name: family-ai-rag-backend
+    restart: unless-stopped
+    env_file: "{{ family_ai_runtime_root }}/configs/rag_backend.env"
+    volumes:
+      - "{{ family_ai_runtime_root }}/data/documents:/data/documents:ro"
+      - "{{ family_ai_runtime_root }}/data/embeddings:/data/embeddings"
+      - "{{ family_ai_runtime_root }}/logs:/logs"
+    ports:
+      - "{{ rag_backend_bind_ip }}:{{ rag_backend_port }}:8000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      - qdrant
+    networks:
+      - {{ family_ai_network_name }}
+
+  open-webui:
+    image: {{ open_webui_image }}
+    container_name: family-ai-open-webui
+    restart: unless-stopped
+    env_file: "{{ open_webui_env_path }}"
+    volumes:
+      - "{{ open_webui_data_path }}:/app/backend/data"
+    ports:
+      - "{{ open_webui_bind_ip }}:{{ open_webui_port }}:8080"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      - rag-backend
+    networks:
+      - {{ family_ai_network_name }}
+
+networks:
+  {{ family_ai_network_name }}:
+    external: true
+    name: {{ family_ai_network_name }}

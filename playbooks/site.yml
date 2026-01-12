@@ -1,0 +1,13 @@
+- name: Deploy Family AI stack
+  hosts: family_ai
+  become: true
+  roles:
+    - base
+    - system_hardening
+    - directories
+    - docker
+    - ollama
+    - vector_db
+    - open_webui
+    - rag_backend
+    - firewall

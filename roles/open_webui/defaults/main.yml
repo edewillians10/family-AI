@@ -1,0 +1,7 @@
+open_webui_image: ghcr.io/open-webui/open-webui:latest
+open_webui_data_path: "{{ family_ai_runtime_root }}/data/open_webui"
+open_webui_env_path: "{{ family_ai_runtime_root }}/configs/open_webui.env"
+open_webui_auth_enabled: false
+open_webui_bind_ip: "{{ ansible_default_ipv4.address }}"
+open_webui_port: 3000
+ollama_container_name: family-ai-ollama

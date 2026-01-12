@@ -1,0 +1,11 @@
+- name: Ensure Qdrant configuration directory exists
+  ansible.builtin.file:
+    path: "{{ family_ai_runtime_root }}/configs"
+    state: directory
+    mode: "0750"
+
+- name: Render Qdrant configuration
+  ansible.builtin.template:
+    src: qdrant.yaml.j2
+    dest: "{{ vector_db_config_path }}"
+    mode: "0640"

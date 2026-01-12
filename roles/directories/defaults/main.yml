@@ -1,0 +1,16 @@
+family_ai_runtime_root: /opt/familyLS-AI
+
+family_ai_directories:
+  - "{{ family_ai_runtime_root }}"
+  - "{{ family_ai_runtime_root }}/data"
+  - "{{ family_ai_runtime_root }}/data/documents"
+  - "{{ family_ai_runtime_root }}/data/vector_db"
+  - "{{ family_ai_runtime_root }}/data/embeddings"
+  - "{{ family_ai_runtime_root }}/data/backups"
+  - "{{ family_ai_runtime_root }}/data/open_webui"
+  - "{{ family_ai_runtime_root }}/data/ollama"
+  - "{{ family_ai_runtime_root }}/services"
+  - "{{ family_ai_runtime_root }}/services/rag_backend"
+  - "{{ family_ai_runtime_root }}/services/agents"
+  - "{{ family_ai_runtime_root }}/logs"
+  - "{{ family_ai_runtime_root }}/configs"

@@ -1,0 +1,37 @@
+family_ai_runtime_root: /opt/familyLS-AI
+
+family_ai_lan_cidr: 192.168.0.0/16
+family_ai_admin_ssh_port: 22
+family_ai_dns_servers:
+  - 1.1.1.1
+  - 8.8.8.8
+family_ai_allow_outbound_internet: true
+family_ai_network_name: family-ai
+
+open_webui_bind_ip: "{{ ansible_default_ipv4.address }}"
+open_webui_port: 3000
+
+ollama_host: 127.0.0.1
+ollama_port: 11434
+ollama_container_name: family-ai-ollama
+ollama_models:
+  - mistral
+  - llama3
+  - phi
+  - mxbai-embed-large
+
+vector_db_port: 6333
+vector_db_grpc_port: 6334
+vector_db_image: qdrant/qdrant:latest
+
+rag_backend_port: 8000
+rag_backend_bind_ip: 127.0.0.1
+rag_backend_image: family-ai/rag-backend:latest
+rag_backend_model: llama3
+rag_backend_embedding_model: mxbai-embed-large
+rag_backend_uid: 1000
+rag_backend_gid: 1000
+
+docker_compose_project_name: family-ai
+docker_compose_file: "{{ family_ai_runtime_root }}/configs/docker-compose.yml"
+docker_repo_distribution: jammy
