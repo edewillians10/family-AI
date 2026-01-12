@@ -1,6 +1,12 @@
 # Family AI Offline Deployment
 
+I created this project to start a study about how to orchestrate family documents, feeding everything locally for better visibility and interactivity. Future goal is integrate some Google App Scripts I already have, to also train agents based on family needs.
+
 This repo is the Ansible control code for deploy a private, offline-ish family AI stack on Ubuntu Server 22.04. Runtime data stay in `family_ai_runtime_root` and never mix with the Ansible repo (pls keep it that way).
+
+## Author
+- Ede Willians
+- LinkedIn: https://www.linkedin.com/in/edewillians/
 
 ## Control vs Runtime Separation
 - **Control code** live in `/mnt/ackyo/family-ai` (this repo).
